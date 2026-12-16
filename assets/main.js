@@ -405,6 +405,22 @@
     }
   });
 
+  /* Video: de speler van Vimeo/YouTube laadt pas na een klik */
+  document.querySelectorAll('.video-embed[data-embed]').forEach(function (box) {
+    var knop = box.querySelector('.video-embed__play');
+    if (!knop) return;
+    knop.addEventListener('click', function () {
+      var url = box.getAttribute('data-embed');
+      var iframe = document.createElement('iframe');
+      iframe.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
+      iframe.title = box.getAttribute('data-title') || 'Video';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(iframe);
+    });
+  });
+
   /* Terug naar boven */
   var backToTop = document.createElement('button');
   backToTop.type = 'button';
